@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app
+      - ./data:/app/data
+    environment:
+      - DJANGO_SETTINGS_MODULE=project.settings
+      - DEBUG=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/users/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
